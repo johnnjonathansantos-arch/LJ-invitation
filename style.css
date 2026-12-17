@@ -1201,3 +1201,15 @@ body.invite-open #envelope-scene, body.invite-open #verse-screen { display:none 
 .gold-card-title{ font-family:'Cormorant Garamond',serif; font-size:1.25rem; color:#8a6d1a; margin:0 0 .4rem; letter-spacing:.04em; }
 .gold-card .countdown{ margin-top:.2rem; font-size:1rem; color:#8a6d1a; }
 .gold-card .calendar-link{ color:#8a6d1a; }
+
+/* ===== Cena separada do cartão dourado ===== */
+#gold-scene{ display:none; min-height:100dvh; padding:2.5rem 1rem; box-sizing:border-box;
+  background:linear-gradient(160deg,#fff8fb,#fdf6e3 55%,#ffffff); }
+#gold-scene.visible{ display:block; animation:sceneIn .8s ease forwards; }
+.gold-stage{ max-width:560px; margin:0 auto; }
+#gold-scene #panel-obrigado{ display:block !important; opacity:1 !important; text-align:center;
+  background:#fffdf6; border:3px solid #c9a227; border-radius:22px; padding:2.2rem 1.6rem;
+  box-shadow:0 0 0 7px #fffdf6,0 0 0 9px #e3c565,0 24px 60px -18px rgba(160,120,20,.5); }
+#gold-scene .gold-card{ border:none; box-shadow:none; background:transparent; margin-top:.6rem; }
+.invite-card.rise-sparkle{ animation:riseSparkle 1.1s ease forwards; }
+@keyframes riseSparkle{ to{ transform:translateY(-70px); opacity:0; filter:blur(3px) brightness(1.25);} }

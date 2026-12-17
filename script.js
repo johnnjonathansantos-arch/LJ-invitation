@@ -481,6 +481,28 @@
     }, 150);
   }
 
+
+  /* ---- Cartão dourado em cena separada ---- */
+  var _showPanel = showPanel;
+  showPanel = function (target) {
+    _showPanel(target);
+    if (target === panels.obrigado) {
+      setTimeout(function () {
+        var card = document.querySelector('.invite-card');
+        if (card) card.classList.add('rise-sparkle');
+        if (typeof burstSparkles === 'function') burstSparkles();
+        setTimeout(function () {
+          var gold = document.getElementById('gold-scene');
+          gold.querySelector('.gold-stage').appendChild(panels.obrigado);
+          inviteScene.style.display = 'none';
+          gold.setAttribute('aria-hidden','false');
+          gold.classList.add('visible');
+          window.scrollTo(0,0);
+        }, 1150);
+      }, 700);
+    }
+  };
+
   document.getElementById('btn-voltar-form').addEventListener('click', function () { showPanel(panels.question); });
 
   /* ---- Botão "Voltar" do painel de ausência ---- */
