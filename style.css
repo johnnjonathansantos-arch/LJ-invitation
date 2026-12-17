@@ -1161,3 +1161,7 @@ html, body {
 .calendar-actions { display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; margin:.5rem 0 0; }
 .calendar-link { color:#8e2a4e; background:rgba(255,250,246,.92); border:1px solid rgba(142,42,78,.35); border-radius:999px; padding:.4rem .9rem; font-size:.82rem; text-decoration:none; cursor:pointer; font-family:inherit; }
 .rsvp-status { color:#8e2a4e; font-size:.85rem; min-height:1.1em; }
+
+.countdown { font-family:'Montserrat',sans-serif; font-weight:600; text-align:center; }
+.calendar-actions { text-align:center; }
+.calendar-link { display:inline-block; font-family:'Montserrat',sans-serif; font-weight:600; line-height:1.2; }
