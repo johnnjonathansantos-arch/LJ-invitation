@@ -745,4 +745,55 @@
     if (typeof burstSparkles === 'function') burstSparkles();
   });
 
+
+  /* ---- Versículo palavra por palavra ---- */
+  (function(){ var vt=document.getElementById('verse-text'); if(!vt) return;
+    vt.innerHTML=vt.textContent.trim().split(/\s+/).map(function(w,i){
+      return '<span class="vw" style="animation-delay:'+(i*0.09)+'s">'+w+'</span>'; }).join(' '); })();
+
+  /* ---- Compartilhar / instalar ---- */
+  var shareBtn=document.getElementById('btn-share');
+  if(shareBtn) shareBtn.addEventListener('click',function(){
+    var dados={title:'Casamento de Lais & Jonathan',text:'Você é nosso convidado! 💌',url:location.href.split('?')[0]};
+    if(navigator.share) navigator.share(dados).catch(function(){});
+    else if(navigator.clipboard) navigator.clipboard.writeText(dados.url).then(function(){shareBtn.textContent='Link copiado ✓';});
+  });
+  var deferredInstall=null;
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferredInstall=e;
+    var b=document.getElementById('btn-install'); if(b) b.hidden=false; });
+  var instBtn=document.getElementById('btn-install');
+  if(instBtn) instBtn.addEventListener('click',function(){ if(deferredInstall) deferredInstall.prompt(); });
+
+  /* ---- Parallax das pétalas ao rolar ---- */
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY||0;
+    var pf=document.getElementById('petal-field'), df=document.getElementById('dust-field');
+    if(pf) pf.style.transform='translateY('+(y*0.04)+'px)';
+    if(df) df.style.transform='translateY('+(y*0.09)+'px)';
+  },{passive:true});
+
+  /* ---- Música suave gerada (sem arquivo) ---- */
+  (function(){
+    var ctx=null, timer=null, tocando=false, btn=document.createElement('button');
+    btn.id='music-btn'; btn.type='button'; btn.textContent='♪ Música'; btn.setAttribute('aria-label','Tocar ou pausar música');
+    document.body.appendChild(btn);
+    var notas=[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440];
+    var i=0;
+    function nota(){
+      if(!ctx) return;
+      var o=ctx.createOscillator(), g=ctx.createGain();
+      o.type='sine'; o.frequency.value=notas[i++%notas.length];
+      g.gain.setValueAtTime(0.0001,ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.06,ctx.currentTime+0.08);
+      g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+1.4);
+      o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime+1.5);
+    }
+    btn.addEventListener('click',function(){
+      if(!ctx) ctx=new (window.AudioContext||window.webkitAudioContext)();
+      tocando=!tocando;
+      if(tocando){ ctx.resume(); nota(); timer=setInterval(nota,1500); btn.textContent='❚❚ Pausar'; }
+      else { clearInterval(timer); btn.textContent='♪ Música'; }
+    });
+  })();
+
 })();
