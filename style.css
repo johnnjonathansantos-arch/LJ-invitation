@@ -1230,3 +1230,22 @@ input,textarea,select{ font-size:16px !important; }
 
 .gold-card{ display:none; }
 #gold-scene .gold-card{ display:block; }
+
+/* ===== Pacote de animações 17/12/2026 ===== */
+.gold-monogram{ font-family:'Cormorant Garamond',serif; font-size:1.6rem; color:#b8912a; letter-spacing:.18em; margin-bottom:.7rem; }
+.couple-photo{ width:min(260px,72vw); aspect-ratio:3/3.4; object-fit:cover; border-radius:50%/42%;
+  border:3px solid #c9a227; box-shadow:0 0 0 6px #fffdf6,0 0 0 8px #e3c565,0 16px 34px -16px rgba(160,120,20,.55);
+  display:block; margin:0 auto 1rem; }
+#envelope{ position:relative; overflow:hidden; }
+#envelope::after{ content:''; position:absolute; inset:-20% -60%; pointer-events:none;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,230,160,.55) 50%,transparent 58%);
+  transform:translateX(-70%); animation:sealShine 3.6s ease-in-out infinite; }
+@keyframes sealShine{ 0%,55%{transform:translateX(-70%)} 85%,100%{transform:translateX(70%)} }
+#gold-scene.visible #panel-obrigado{ animation:goldFlip .9s ease both; transform-origin:center; }
+@keyframes goldFlip{ from{ transform:perspective(900px) rotateY(14deg) translateY(18px); opacity:0; }
+  to{ transform:perspective(900px) rotateY(0) translateY(0); opacity:1; } }
+#gold-scene #panel-obrigado{ position:relative; overflow:hidden; }
+#gold-scene #panel-obrigado::after{ content:''; position:absolute; inset:-30% -70%; pointer-events:none;
+  background:linear-gradient(105deg,transparent 44%,rgba(255,226,150,.28) 50%,transparent 56%);
+  transform:translateX(-75%); animation:frameShine 5.5s ease-in-out infinite; }
+@keyframes frameShine{ 0%,60%{transform:translateX(-75%)} 92%,100%{transform:translateX(75%)} }

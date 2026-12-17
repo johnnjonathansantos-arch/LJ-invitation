@@ -734,4 +734,11 @@
     });
   }
 
+
+  /* ---- Toque solta brilhos ---- */
+  document.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('button, a, input, textarea, select, #envelope')) return;
+    if (typeof burstSparkles === 'function') burstSparkles();
+  });
+
 })();
