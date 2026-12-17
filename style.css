@@ -1256,3 +1256,12 @@ input,textarea,select{ font-size:16px !important; }
 #env-body::after{ content:''; position:absolute; inset:-20% -60%; pointer-events:none; z-index:6;
   background:linear-gradient(105deg,transparent 42%,rgba(255,230,160,.5) 50%,transparent 58%);
   transform:translateX(-70%); animation:sealShine 3.6s ease-in-out infinite; }
+
+#env-body{ position:absolute; }
+#env-body::after{ top:0; left:0; bottom:0; right:auto; width:50%; inset:auto;
+  background:rgba(255,255,255,.07); clip-path:polygon(0 0,0 100%,100% 50%);
+  transform:none; animation:none; z-index:0; }
+#env-diamond{ overflow:hidden; }
+#env-diamond::after{ content:''; position:absolute; inset:-40% -80%; pointer-events:none;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,230,160,.65) 50%,transparent 58%);
+  transform:translateX(-70%); animation:sealShine 3.6s ease-in-out infinite; }
