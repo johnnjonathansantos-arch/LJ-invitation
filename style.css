@@ -1265,3 +1265,8 @@ input,textarea,select{ font-size:16px !important; }
 #env-diamond::after{ content:''; position:absolute; inset:-40% -80%; pointer-events:none;
   background:linear-gradient(105deg,transparent 42%,rgba(255,230,160,.65) 50%,transparent 58%);
   transform:translateX(-70%); animation:sealShine 3.6s ease-in-out infinite; }
+
+#envelope{ perspective:900px; }
+#env-flap{ backface-visibility:visible !important; -webkit-backface-visibility:visible !important;
+  transform-style:preserve-3d; background:linear-gradient(180deg,var(--fuchsia-deep),var(--fuchsia-env)); }
+#envelope.opening #env-flap{ transform:rotateX(178deg); z-index:1; }
