@@ -1270,3 +1270,9 @@ input,textarea,select{ font-size:16px !important; }
 #env-flap{ backface-visibility:visible !important; -webkit-backface-visibility:visible !important;
   transform-style:preserve-3d; background:linear-gradient(180deg,var(--fuchsia-deep),var(--fuchsia-env)); }
 #envelope.opening #env-flap{ transform:rotateX(178deg); z-index:1; }
+
+/* Flores da moldura na borda, como a referência */
+.invite-card::before{ top:-14%; left:-14%; width:128%; height:128%; }
+@media (max-width:768px){
+  .invite-card::before{ top:-12%; left:-12%; width:124%; height:124%; }
+}
