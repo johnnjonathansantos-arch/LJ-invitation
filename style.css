@@ -1219,3 +1219,5 @@ body.invite-open #envelope-scene, body.invite-open #verse-screen { display:none 
 #gold-scene.visible{ display:flex; align-items:center; justify-content:center; }
 .gold-stage{ width:100%; }
 #gold-scene #panel-obrigado{ margin:0 auto; }
+
+#invite-scene.gone{ display:none !important; }

@@ -494,7 +494,7 @@
         setTimeout(function () {
           var gold = document.getElementById('gold-scene');
           gold.querySelector('.gold-stage').appendChild(panels.obrigado);
-          inviteScene.style.display = 'none';
+          inviteScene.classList.add('gone'); inviteScene.classList.remove('visible');
           gold.setAttribute('aria-hidden','false');
           gold.classList.add('visible');
           window.scrollTo(0,0);
