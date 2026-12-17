@@ -1213,3 +1213,9 @@ body.invite-open #envelope-scene, body.invite-open #verse-screen { display:none 
 #gold-scene .gold-card{ border:none; box-shadow:none; background:transparent; margin-top:.6rem; }
 .invite-card.rise-sparkle{ animation:riseSparkle 1.1s ease forwards; }
 @keyframes riseSparkle{ to{ transform:translateY(-70px); opacity:0; filter:blur(3px) brightness(1.25);} }
+
+/* Alinhamento do cartão dourado */
+#gold-scene{ padding:1rem; }
+#gold-scene.visible{ display:flex; align-items:center; justify-content:center; }
+.gold-stage{ width:100%; }
+#gold-scene #panel-obrigado{ margin:0 auto; }
