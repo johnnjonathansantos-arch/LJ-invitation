@@ -484,23 +484,29 @@
 
   /* ---- Cartão dourado em cena separada ---- */
   var _showPanel = showPanel;
+  var _goldTransition = false;
   showPanel = function (target) {
-    _showPanel(target);
-    if (target === panels.obrigado) {
-      setTimeout(function () {
-        var card = document.querySelector('.invite-card');
-        if (card) card.classList.add('rise-sparkle');
-        if (typeof burstSparkles === 'function') burstSparkles();
-        setTimeout(function () {
-          var gold = document.getElementById('gold-scene');
-          gold.querySelector('.gold-stage').appendChild(panels.obrigado);
-          inviteScene.classList.add('gone'); inviteScene.classList.remove('visible');
-          gold.setAttribute('aria-hidden','false');
-          gold.classList.add('visible');
-          window.scrollTo(0,0);
-        }, 1150);
-      }, 700);
-    }
+    if (target !== panels.obrigado) { _showPanel(target); return; }
+    if (_goldTransition) return;
+    _goldTransition = true;
+    /* Não ativa o painel "obrigado" dentro do convite principal: era isso
+       que deixava o resquício do próximo cartão visível embaixo durante a
+       transição. Ele só entra em cena já dentro do cartão dourado. */
+    if (panels.acompanhante) panels.acompanhante.classList.add('panel-leave');
+    var card = document.querySelector('.invite-card');
+    if (card) card.classList.add('rise-sparkle');
+    if (typeof burstSparkles === 'function') burstSparkles();
+    setTimeout(function () {
+      var gold = document.getElementById('gold-scene');
+      gold.querySelector('.gold-stage').appendChild(panels.obrigado);
+      panels.obrigado.classList.add('is-active');
+      inviteScene.classList.add('gone'); inviteScene.classList.remove('visible');
+      gold.setAttribute('aria-hidden','false');
+      gold.classList.add('visible');
+      window.scrollTo(0,0);
+      var h = panels.obrigado.querySelector('.result-title');
+      if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    }, 1150);
   };
 
   document.getElementById('btn-voltar-form').addEventListener('click', function () { showPanel(panels.question); });
