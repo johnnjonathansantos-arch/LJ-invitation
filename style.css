@@ -1184,3 +1184,20 @@ body.invite-open #invite-scene.visible {
   min-height:100dvh; overflow:visible !important; display:block !important;
 }
 body.invite-open #envelope-scene, body.invite-open #verse-screen { display:none !important; }
+
+/* ===== Cartão dourado pós-confirmação 17/12/2026 ===== */
+.gold-card {
+  position:relative; margin:1.4rem auto .4rem; padding:1.5rem 1.2rem 1.3rem;
+  max-width:420px; background:linear-gradient(160deg,#fffdf6,#fdf6e3);
+  border:3px solid #c9a227; border-radius:18px;
+  box-shadow:0 0 0 6px #fffdf6, 0 0 0 8px #e3c565, 0 14px 34px -14px rgba(160,120,20,.45);
+}
+.gold-card::before,.gold-card::after{
+  content:'✦'; position:absolute; color:#c9a227; font-size:1.05rem; line-height:1;
+  background:#fffdf6; padding:.15rem .35rem;
+}
+.gold-card::before{ top:-.75rem; left:50%; transform:translateX(-50%); }
+.gold-card::after{ bottom:-.75rem; left:50%; transform:translateX(-50%); }
+.gold-card-title{ font-family:'Cormorant Garamond',serif; font-size:1.25rem; color:#8a6d1a; margin:0 0 .4rem; letter-spacing:.04em; }
+.gold-card .countdown{ margin-top:.2rem; font-size:1rem; color:#8a6d1a; }
+.gold-card .calendar-link{ color:#8a6d1a; }
