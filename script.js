@@ -707,4 +707,25 @@
     });
   })();
 
+
+  /* ---- Teclado mobile: campo sobe junto ---- */
+  document.querySelectorAll('input, textarea, select').forEach(function (campo) {
+    campo.addEventListener('focus', function () {
+      setTimeout(function () {
+        campo.scrollIntoView({ behavior:'smooth', block:'center' });
+      }, 350);
+    });
+  });
+  if (window.visualViewport) {
+    var vv = window.visualViewport;
+    vv.addEventListener('resize', function () {
+      var kb = Math.max(0, window.innerHeight - vv.height);
+      document.body.style.paddingBottom = kb ? kb + 'px' : '';
+      var ativo = document.activeElement;
+      if (kb && ativo && /INPUT|TEXTAREA|SELECT/.test(ativo.tagName)) {
+        setTimeout(function(){ ativo.scrollIntoView({behavior:'smooth',block:'center'}); }, 60);
+      }
+    });
+  }
+
 })();
