@@ -1249,3 +1249,10 @@ input,textarea,select{ font-size:16px !important; }
   background:linear-gradient(105deg,transparent 44%,rgba(255,226,150,.28) 50%,transparent 56%);
   transform:translateX(-75%); animation:frameShine 5.5s ease-in-out infinite; }
 @keyframes frameShine{ 0%,60%{transform:translateX(-75%)} 92%,100%{transform:translateX(75%)} }
+
+#envelope{ overflow:visible; }
+#envelope::after{ display:none; }
+#env-body{ position:relative; overflow:hidden; }
+#env-body::after{ content:''; position:absolute; inset:-20% -60%; pointer-events:none; z-index:6;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,230,160,.5) 50%,transparent 58%);
+  transform:translateX(-70%); animation:sealShine 3.6s ease-in-out infinite; }
