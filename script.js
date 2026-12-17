@@ -716,6 +716,10 @@
 
   /* ---- Teclado mobile: campo sobe junto ---- */
   document.querySelectorAll('input, textarea, select').forEach(function (campo) {
+    campo.addEventListener('blur', function () {
+      document.body.style.paddingBottom = '';
+      setTimeout(function(){ window.scrollTo({top:0,behavior:'smooth'}); }, 120);
+    });
     campo.addEventListener('focus', function () {
       setTimeout(function () {
         campo.scrollIntoView({ behavior:'smooth', block:'center' });
