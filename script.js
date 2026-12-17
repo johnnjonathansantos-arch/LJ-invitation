@@ -142,6 +142,8 @@
 
           inviteScene.setAttribute('aria-hidden', 'false');
           inviteScene.classList.add('visible');
+          document.body.classList.add('invite-open');
+          window.scrollTo(0, 0);
 
           petalField.classList.add('active');
           dustField.classList.add('active');
