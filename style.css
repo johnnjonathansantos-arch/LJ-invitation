@@ -1221,3 +1221,9 @@ body.invite-open #envelope-scene, body.invite-open #verse-screen { display:none 
 #gold-scene #panel-obrigado{ margin:0 auto; }
 
 #invite-scene.gone{ display:none !important; }
+
+/* ===== Mobile sem zoom (iPhone/Brave) ===== */
+html,body{ overflow-x:clip !important; max-width:100%; }
+#invite-scene,#gold-scene,#envelope-scene,#verse-screen{ overflow-x:clip; max-width:100vw; }
+.invite-card{ max-width:min(580px,92vw); }
+input,textarea,select{ font-size:16px !important; }
