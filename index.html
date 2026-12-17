@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -27,7 +27,7 @@
     <p id="pull-hint">Clique para abrir <span class="hint-arrow">↑</span></p>
 
     <!-- Envelope body -->
-    <div id="envelope">
+    <div id="envelope" role="button" tabindex="0" aria-label="Abrir o convite de casamento de Lais e Jonathan">
 
       <!-- Tampa traseira (flap) -->
       <div id="env-flap">
@@ -72,16 +72,18 @@
       <p class="weekday write-in">sábado às 16 horas</p>
       <div class="divider write-in"></div>
       <p class="venue write-in">
-        <strong>Buffet Callegari</strong><br>
-        Mairiporã &mdash; São Paulo
+        <a class="venue-link" href="https://www.google.com/maps/search/?api=1&amp;query=Buffet+Callegari+Mairipor%C3%A3+SP" target="_blank" rel="noopener"><strong>Buffet Callegari</strong><br>
+        Mairiporã &mdash; São Paulo<br>
+        <span class="venue-map">Ver no mapa</span></a>
       </p>
-      <p class="contact write-in">(11) 95131-5012</p>
+      <p class="contact write-in"><a class="contact-link" href="https://wa.me/5511951315012" target="_blank" rel="noopener">(11) 95131-5012</a></p>
     </div>
 
     <!-- RSVP -->
     <div class="rsvp-wrap write-in">
       <div id="panel-question" class="panel is-active">
         <p class="rsvp-question">Confirmar comparecimento</p>
+        <p class="rsvp-deadline">Confirme até 11 de julho de 2027</p>
         <div class="rsvp-buttons">
           <button type="button" class="btn btn-primary" id="btn-sim">Sim</button>
           <button type="button" class="btn btn-ghost" id="btn-nao">Não</button>

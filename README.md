@@ -53,7 +53,7 @@ Para reutilizar este convite em outro evento, os principais pontos a editar são
 
 ## 📌 Observações
 
-- O RSVP não usa backend: o convidado toca em um botão que abre o WhatsApp com a mensagem pronta (número em `WHATSAPP_NUMBER`, no `script.js`). Para uma lista automática de respostas, integre um serviço como Google Forms ou Formspree.
+- O RSVP registra a confirmação em planilha via Google Apps Script (`apps-script.gs`, resposta JSONP para o site confirmar o recebimento) e também oferece o botão de WhatsApp com a mensagem pronta (número em `WHATSAPP_NUMBER`, no `script.js`).
 - O arquivo `Moldura.png` deve ficar na mesma pasta do `index.html`. Se ele faltar, uma moldura SVG simples é exibida no lugar.
 
 ## 📄 Licença

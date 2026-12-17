@@ -112,6 +112,8 @@
   }
 
   function openEnvelope() {
+    var _scene = document.getElementById('envelope-scene');
+    if (_scene) _scene.setAttribute('aria-hidden', 'true');
     if (opened) return;
     opened = true;
 
@@ -152,6 +154,7 @@
   }
 
   envelope.addEventListener('click', openEnvelope);
+  envelope.setAttribute('aria-hidden', 'false');
   envelope.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnvelope(); }
   });
@@ -515,9 +518,33 @@
            + '&presenca='     + encodeURIComponent(dados.presenca     || 'Sim')
            + '&acompanhante=' + encodeURIComponent(dados.acompanhante || 'Não');
 
-    // GET com no-cors — funciona em desktop e mobile sem problemas de CORS
-    fetch(SHEETS_URL + '?' + qs, { method: 'GET', mode: 'no-cors' })
-      .catch(function () {});
+    // JSONP: o Apps Script responde chamando o callback, então o convite
+    // consegue confirmar se o registro chegou (sem bloqueio de CORS).
+    var callback = 'rsvpCallback_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+    var script = document.createElement('script');
+    var concluido = false;
+    function limpar() {
+      if (concluido) return;
+      concluido = true;
+      delete window[callback];
+      if (script.parentNode) script.parentNode.removeChild(script);
+    }
+    window[callback] = function (resposta) {
+      limpar();
+      if (!resposta || !resposta.ok) {
+        console.warn('RSVP não confirmado na planilha:', resposta);
+      }
+    };
+    script.onerror = function () {
+      limpar();
+      console.warn('RSVP: falha de rede ao registrar na planilha.');
+    };
+    setTimeout(function () {
+      if (!concluido) console.warn('RSVP: sem confirmação da planilha em 10s.');
+      limpar();
+    }, 10000);
+    script.src = SHEETS_URL + '?' + qs + '&callback=' + encodeURIComponent(callback);
+    document.body.appendChild(script);
   }
 
   var guestName = '';
