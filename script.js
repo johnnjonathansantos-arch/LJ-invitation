@@ -651,10 +651,13 @@
       if (diff <= 0) { el.textContent = 'É hoje!'; return; }
       var dias = Math.floor(diff / 86400000);
       var horas = Math.floor(diff % 86400000 / 3600000);
-      el.textContent = 'Faltam ' + dias + (dias === 1 ? ' dia' : ' dias') + ' e ' + horas + (horas === 1 ? ' hora' : ' horas');
+      var minutos = Math.floor(diff % 3600000 / 60000);
+      var segundos = Math.floor(diff % 60000 / 1000);
+      function dois(n) { return (n < 10 ? '0' : '') + n; }
+      el.textContent = 'Faltam ' + dias + (dias === 1 ? ' dia' : ' dias') + ' · ' + dois(horas) + ':' + dois(minutos) + ':' + dois(segundos);
     }
     atualizar();
-    setInterval(atualizar, 3600000);
+    setInterval(atualizar, 1000);
 
     var titulo = encodeURIComponent('Casamento de Lais & Jonathan');
     var local = encodeURIComponent('Buffet Callegari — Espaço Itália, Estr. da Roseira, 5500, Mairiporã — SP');
