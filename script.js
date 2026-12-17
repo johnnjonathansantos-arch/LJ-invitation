@@ -643,7 +643,7 @@
 
   /* ---- Contagem regressiva e calendário ---- */
   (function () {
-    var alvo = new Date(2027, 8, 11, 16, 0, 0);
+    var alvo = new Date('2027-09-11T16:00:00-03:00');
     var el = document.getElementById('countdown');
     function atualizar() {
       if (!el) return;
