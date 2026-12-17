@@ -722,7 +722,7 @@
     });
     campo.addEventListener('focus', function () {
       setTimeout(function () {
-        campo.scrollIntoView({ behavior:'smooth', block:'center' });
+        campo.scrollIntoView({ behavior:'smooth', block:'nearest' });
       }, 350);
     });
   });
@@ -730,10 +730,10 @@
     var vv = window.visualViewport;
     vv.addEventListener('resize', function () {
       var kb = Math.max(0, window.innerHeight - vv.height);
-      document.body.style.paddingBottom = kb ? kb + 'px' : '';
+      document.body.style.paddingBottom = '';
       var ativo = document.activeElement;
       if (kb && ativo && /INPUT|TEXTAREA|SELECT/.test(ativo.tagName)) {
-        setTimeout(function(){ ativo.scrollIntoView({behavior:'smooth',block:'center'}); }, 60);
+        setTimeout(function(){ ativo.scrollIntoView({behavior:'smooth',block:'nearest'}); }, 60);
       }
     });
   }
