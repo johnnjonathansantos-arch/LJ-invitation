@@ -1154,3 +1154,10 @@ html, body {
 .back-link { position: relative; z-index: 5; background: rgba(255,250,246,.92); border-radius: 999px; padding: .45rem 1rem; }
 .form-actions { position: relative; z-index: 5; }
 #invite-scene { padding-top: 2.5rem; padding-bottom: 2.5rem; box-sizing: border-box; }
+
+/* ===== Melhorias 17/12/2026 ===== */
+.back-link { margin-right: 2.2rem; background: #fffaf6; box-shadow: 0 2px 10px rgba(142,42,78,.18); font-weight: 600; }
+.countdown { color:#8e2a4e; font-size:.95rem; letter-spacing:.06em; margin:.4rem 0 .2rem; }
+.calendar-actions { display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; margin:.5rem 0 0; }
+.calendar-link { color:#8e2a4e; background:rgba(255,250,246,.92); border:1px solid rgba(142,42,78,.35); border-radius:999px; padding:.4rem .9rem; font-size:.82rem; text-decoration:none; cursor:pointer; font-family:inherit; }
+.rsvp-status { color:#8e2a4e; font-size:.85rem; min-height:1.1em; }

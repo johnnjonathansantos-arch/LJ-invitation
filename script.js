@@ -531,8 +531,12 @@
     }
     window[callback] = function (resposta) {
       limpar();
-      if (!resposta || !resposta.ok) {
+      var status = document.getElementById('rsvp-status');
+      if (resposta && resposta.ok) {
+        if (status) status.textContent = '✓ Confirmação registrada.';
+      } else {
         console.warn('RSVP não confirmado na planilha:', resposta);
+        if (status) status.textContent = 'Não conseguimos registrar automaticamente — envie pelo WhatsApp, por favor.';
       }
     };
     script.onerror = function () {
@@ -540,7 +544,11 @@
       console.warn('RSVP: falha de rede ao registrar na planilha.');
     };
     setTimeout(function () {
-      if (!concluido) console.warn('RSVP: sem confirmação da planilha em 10s.');
+      if (!concluido) {
+        console.warn('RSVP: sem confirmação da planilha em 10s.');
+        var status = document.getElementById('rsvp-status');
+        if (status && !status.textContent) status.textContent = 'Registro em andamento — se preferir, confirme também pelo WhatsApp.';
+      }
       limpar();
     }, 10000);
     script.src = SHEETS_URL + '?' + qs + '&callback=' + encodeURIComponent(callback);
@@ -631,5 +639,45 @@
       showPanel(panels.nao);
     });
   }
+
+
+  /* ---- Contagem regressiva e calendário ---- */
+  (function () {
+    var alvo = new Date(2027, 8, 11, 16, 0, 0);
+    var el = document.getElementById('countdown');
+    function atualizar() {
+      if (!el) return;
+      var diff = alvo - new Date();
+      if (diff <= 0) { el.textContent = 'É hoje!'; return; }
+      var dias = Math.floor(diff / 86400000);
+      var horas = Math.floor(diff % 86400000 / 3600000);
+      el.textContent = 'Faltam ' + dias + (dias === 1 ? ' dia' : ' dias') + ' e ' + horas + (horas === 1 ? ' hora' : ' horas');
+    }
+    atualizar();
+    setInterval(atualizar, 3600000);
+
+    var titulo = encodeURIComponent('Casamento de Lais & Jonathan');
+    var local = encodeURIComponent('Buffet Callegari — Espaço Itália, Estr. da Roseira, 5500, Mairiporã — SP');
+    var detalhes = encodeURIComponent('Celebração do casamento de Lais & Jonathan.');
+    var g = document.getElementById('btn-google-calendar');
+    if (g) g.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + titulo +
+      '&dates=20270911T190000Z/20270911T230000Z&details=' + detalhes + '&location=' + local;
+
+    var icsBtn = document.getElementById('btn-ics');
+    if (icsBtn) icsBtn.addEventListener('click', function () {
+      var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Convite Lais e Jonathan//PT-BR','BEGIN:VEVENT',
+        'UID:casamento-lais-jonathan-20270911@convite','DTSTAMP:20261217T180000Z',
+        'DTSTART:20270911T190000Z','DTEND:20270911T230000Z',
+        'SUMMARY:Casamento de Lais & Jonathan',
+        'LOCATION:Buffet Callegari — Espaço Itália\, Estr. da Roseira\, 5500\, Mairiporã — SP',
+        'DESCRIPTION:Celebração do casamento de Lais & Jonathan.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+      var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'casamento-lais-e-jonathan.ics';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    });
+  })();
 
 })();
