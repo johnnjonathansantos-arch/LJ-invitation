@@ -796,6 +796,13 @@
     btn.addEventListener('click',alternar);
     var env=document.getElementById('envelope');
     if(env) env.addEventListener('click',function(){ if(!tocando) alternar(); },{once:true});
+    var pop=document.createElement('div'); pop.id='music-pop';
+    pop.innerHTML='<div class="music-pop-card"><div class="music-pop-note">♪</div><h2>Antes de abrir…</h2><p>Aumente o volume e tire o celular do modo silencioso para curtir a experiência completa.</p><button type="button" id="music-pop-btn">Abrir o convite</button></div>';
+    document.body.appendChild(pop);
+    document.getElementById('music-pop-btn').addEventListener('click',function(){
+      pop.classList.add('saiu'); setTimeout(function(){ pop.remove(); },450);
+      if(!tocando) alternar();
+    });
   })();
 
 })();

@@ -1303,3 +1303,18 @@ input,textarea,select{ font-size:16px !important; }
 .names .name-lais,.names .name-jonathan{ color:var(--fuchsia-ink); }
 
 .names .name-lais,.names .name-jonathan{ color:#c2185b; }
+
+#music-pop{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+ background:rgba(38,8,28,.55);backdrop-filter:blur(6px);padding:24px;transition:opacity .45s ease}
+#music-pop.saiu{opacity:0;pointer-events:none}
+.music-pop-card{background:linear-gradient(170deg,#fff7fb,#fdeaf3);border:2px solid rgba(201,162,39,.75);
+ border-radius:22px;max-width:340px;width:100%;text-align:center;padding:30px 26px 26px;
+ box-shadow:0 30px 60px -20px rgba(0,0,0,.5);animation:pop-in .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop-in{from{transform:scale(.85) translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.music-pop-note{font-size:2.4rem;color:#c2185b;line-height:1}
+.music-pop-card h2{font-family:var(--font-serif,Georgia,serif);color:#8f0f56;margin:10px 0 8px;font-size:1.5rem}
+.music-pop-card p{color:#5c0a38;line-height:1.55;margin:0 0 20px}
+#music-pop-btn{background:linear-gradient(170deg,#e91e7f,#c2185b);color:#fff;border:none;cursor:pointer;
+ padding:14px 30px;border-radius:999px;font-size:1rem;letter-spacing:.04em;
+ box-shadow:0 12px 26px -10px rgba(194,24,91,.7)}
+#music-pop-btn:active{transform:scale(.97)}
