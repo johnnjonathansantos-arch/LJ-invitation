@@ -812,13 +812,21 @@
     btn.id='music-btn'; btn.type='button'; btn.textContent='♪ Experience';
     btn.setAttribute('aria-label','Tocar ou pausar Experience, de Ludovico Einaudi');
     document.body.appendChild(btn);
-    var audio=new Audio(window.EXPERIENCE_AUDIO||'experience.mp3');
+    var audio=new Audio();
+    audio.preload='auto';
+    var querTocar=false;
+    (function(){
+      var sc=document.createElement('script');
+      sc.src='experience-data.js?v=20261218b4';
+      sc.onload=function(){ audio.src=window.EXPERIENCE_AUDIO; if(querTocar) audio.play().catch(function(){}); };
+      document.head.appendChild(sc);
+    })();
     audio.preload='auto'; audio.loop=true;
     var tocando=false;
     function alternar(){
       tocando=!tocando;
-      if(tocando){ audio.play().catch(function(){}); btn.textContent='❚❚ Pausar'; }
-      else { audio.pause(); btn.textContent='♪ Experience'; }
+      if(tocando){ querTocar=true; if(audio.src) audio.play().catch(function(){}); btn.textContent='❚❚ Pausar'; }
+      else { querTocar=false; audio.pause(); btn.textContent='♪ Experience'; }
     }
     btn.addEventListener('click',alternar);
     var env=document.getElementById('envelope');
