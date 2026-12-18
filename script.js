@@ -784,15 +784,17 @@
       var o=ctx.createOscillator(), g=ctx.createGain();
       o.type='sine'; o.frequency.value=notas[i++%notas.length];
       g.gain.setValueAtTime(0.0001,ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.06,ctx.currentTime+0.08);
+      g.gain.exponentialRampToValueAtTime(0.14,ctx.currentTime+0.08);
       g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+1.4);
       o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime+1.5);
     }
     btn.addEventListener('click',function(){
       if(!ctx) ctx=new (window.AudioContext||window.webkitAudioContext)();
       tocando=!tocando;
-      if(tocando){ ctx.resume(); nota(); timer=setInterval(nota,1500); btn.textContent='❚❚ Pausar'; }
-      else { clearInterval(timer); btn.textContent='♪ Música'; }
+      if(tocando){
+        ctx.resume().then(function(){ nota(); timer=setInterval(nota,1300); });
+        btn.textContent='❚❚ Pausar';
+      } else { clearInterval(timer); btn.textContent='♪ Música'; }
     });
   })();
 
