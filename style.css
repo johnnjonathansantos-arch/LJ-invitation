@@ -1292,3 +1292,7 @@ input,textarea,select{ font-size:16px !important; }
 }
 #music-btn{position:fixed;right:14px;bottom:14px;z-index:120;border:1px solid rgba(201,162,39,.6);
  background:rgba(255,253,246,.92);color:#8a6d1a;border-radius:999px;padding:.45rem .8rem;font-size:.8rem;cursor:pointer}
+
+#yt-wrap{position:fixed;left:14px;bottom:14px;z-index:119;width:min(220px,52vw);aspect-ratio:16/9;
+ border-radius:12px;overflow:hidden;box-shadow:0 14px 34px -12px rgba(0,0,0,.45);border:2px solid rgba(201,162,39,.7)}
+#yt-wrap iframe{width:100%;height:100%;border:0;display:block}

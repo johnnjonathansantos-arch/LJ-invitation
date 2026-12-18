@@ -772,29 +772,26 @@
     if(df) df.style.transform='translateY('+(y*0.09)+'px)';
   },{passive:true});
 
-  /* ---- Música suave gerada (sem arquivo) ---- */
+  /* ---- Música: Interestelar via YouTube ---- */
   (function(){
-    var ctx=null, timer=null, tocando=false, btn=document.createElement('button');
-    btn.id='music-btn'; btn.type='button'; btn.textContent='♪ Música'; btn.setAttribute('aria-label','Tocar ou pausar música');
+    var btn=document.createElement('button');
+    btn.id='music-btn'; btn.type='button'; btn.textContent='♪ Interestelar';
+    btn.setAttribute('aria-label','Tocar ou pausar Interestelar');
     document.body.appendChild(btn);
-    var notas=[261.63,392,523.25,392,261.63,392,523.25,659.25,587.33,392,261.63,392,493.88,587.33,493.88,392];
-    var i=0;
-    function nota(){
-      if(!ctx) return;
-      var o=ctx.createOscillator(), g=ctx.createGain();
-      o.type='triangle'; o.frequency.value=notas[i++%notas.length];
-      g.gain.setValueAtTime(0.0001,ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.14,ctx.currentTime+0.08);
-      g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+1.1);
-      o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime+1.2);
-    }
+    var wrap=document.createElement('div'); wrap.id='yt-wrap'; wrap.hidden=true;
+    wrap.innerHTML='<iframe id="yt-player" title="Interestelar — tema principal" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+    document.body.appendChild(wrap);
+    var tocando=false;
     btn.addEventListener('click',function(){
-      if(!ctx) ctx=new (window.AudioContext||window.webkitAudioContext)();
       tocando=!tocando;
+      var f=document.getElementById('yt-player');
       if(tocando){
-        ctx.resume().then(function(){ nota(); timer=setInterval(nota,560); });
+        wrap.hidden=false;
+        f.src='https://www.youtube-nocookie.com/embed/UDVtMYqUAyw?autoplay=1&playsinline=1&rel=0';
         btn.textContent='❚❚ Pausar';
-      } else { clearInterval(timer); btn.textContent='♪ Música'; }
+      } else {
+        f.src=''; wrap.hidden=true; btn.textContent='♪ Interestelar';
+      }
     });
   })();
 
