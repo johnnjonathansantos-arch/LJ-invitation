@@ -758,11 +758,6 @@
     if(navigator.share) navigator.share(dados).catch(function(){});
     else if(navigator.clipboard) navigator.clipboard.writeText(dados.url).then(function(){shareBtn.textContent='Link copiado ✓';});
   });
-  var deferredInstall=null;
-  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferredInstall=e;
-    var b=document.getElementById('btn-install'); if(b) b.hidden=false; });
-  var instBtn=document.getElementById('btn-install');
-  if(instBtn) instBtn.addEventListener('click',function(){ if(deferredInstall) deferredInstall.prompt(); });
 
   /* ---- Parallax das pétalas ao rolar ---- */
   window.addEventListener('scroll',function(){
