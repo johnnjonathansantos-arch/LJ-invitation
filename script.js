@@ -778,6 +778,7 @@
     btn.addEventListener('click',function(){
       var pop=document.createElement('div'); pop.id='rota-pop';
       pop.innerHTML='<div class="music-pop-card"><div class="music-pop-note">🧭</div><h2>Como chegar</h2><p>Buffet Callegari — Espaço Itália<br>Estr. da Roseira, 5500 — Mairiporã, SP</p>'
+        +'<a class="rota-opcao" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Buffet+Callegari+Espa%C3%A7o+It%C3%A1lia+Estr.+da+Roseira+5500+Mairipor%C3%A3+SP">Ver no mapa</a>'
         +'<a class="rota-opcao" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Buffet+Callegari+Espa%C3%A7o+It%C3%A1lia+Estr.+da+Roseira+5500+Mairipor%C3%A3+SP">Google Maps</a>'
         +'<a class="rota-opcao" target="_blank" rel="noopener" href="https://waze.com/ul?q=Buffet%20Callegari%20Espa%C3%A7o%20It%C3%A1lia%20Estr.%20da%20Roseira%205500%20Mairipor%C3%A3%20SP&navigate=yes">Waze</a>'
         +'<button type="button" class="rota-fechar">Voltar</button></div>';
