@@ -788,34 +788,19 @@
     });
   })();
 
-  /* ---- Música: Interestelar via YouTube ---- */
+  /* ---- Música: Experience (arquivo local) ---- */
   (function(){
     var btn=document.createElement('button');
     btn.id='music-btn'; btn.type='button'; btn.textContent='♪ Experience';
     btn.setAttribute('aria-label','Tocar ou pausar Experience, de Ludovico Einaudi');
     document.body.appendChild(btn);
-    var wrap=document.createElement('div'); wrap.id='yt-wrap'; wrap.hidden=true;
-    wrap.innerHTML='<iframe id="yt-player" title="Experience — Ludovico Einaudi" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
-    document.body.appendChild(wrap);
+    var audio=new Audio(window.EXPERIENCE_AUDIO||'experience.mp3');
+    audio.preload='auto'; audio.loop=true;
     var tocando=false;
-    (function(){ var f=document.getElementById('yt-player');
-      f.src='https://www.youtube-nocookie.com/embed/1e9B31FLT-s?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1'; })();
     function alternar(){
       tocando=!tocando;
-      var f=document.getElementById('yt-player');
-      if(tocando){
-        wrap.hidden=false;
-        if(!f.src) f.src='https://www.youtube-nocookie.com/embed/1e9B31FLT-s?autoplay=1&playsinline=1&rel=0&enablejsapi=1';
-        try{
-          f.contentWindow.postMessage(JSON.stringify({event:'command',func:'seekTo',args:[0,true]}),'*');
-          f.contentWindow.postMessage(JSON.stringify({event:'command',func:'unMute',args:[]}),'*');
-          f.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}),'*');
-        }catch(e){}
-        btn.textContent='❚❚ Pausar';
-      } else {
-        try{ f.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}),'*'); }catch(e){}
-        wrap.hidden=true; btn.textContent='♪ Experience';
-      }
+      if(tocando){ audio.play().catch(function(){}); btn.textContent='❚❚ Pausar'; }
+      else { audio.pause(); btn.textContent='♪ Experience'; }
     }
     btn.addEventListener('click',alternar);
     var env=document.getElementById('envelope');
