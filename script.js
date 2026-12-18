@@ -789,10 +789,16 @@
       var f=document.getElementById('yt-player');
       if(tocando){
         wrap.hidden=false;
-        f.src='https://www.youtube-nocookie.com/embed/1e9B31FLT-s?autoplay=1&playsinline=1&rel=0';
+        if(!f.src) f.src='https://www.youtube-nocookie.com/embed/1e9B31FLT-s?autoplay=1&playsinline=1&rel=0&enablejsapi=1';
+        try{
+          f.contentWindow.postMessage(JSON.stringify({event:'command',func:'seekTo',args:[0,true]}),'*');
+          f.contentWindow.postMessage(JSON.stringify({event:'command',func:'unMute',args:[]}),'*');
+          f.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}),'*');
+        }catch(e){}
         btn.textContent='❚❚ Pausar';
       } else {
-        f.src=''; wrap.hidden=true; btn.textContent='♪ Experience';
+        try{ f.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}),'*'); }catch(e){}
+        wrap.hidden=true; btn.textContent='♪ Experience';
       }
     }
     btn.addEventListener('click',alternar);
