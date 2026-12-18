@@ -1301,3 +1301,5 @@ input,textarea,select{ font-size:16px !important; }
 
 .names{ background:none; -webkit-text-fill-color:initial; animation:none; }
 .names .name-lais,.names .name-jonathan{ color:var(--fuchsia-ink); }
+
+.names .name-lais,.names .name-jonathan{ color:#c2185b; }
