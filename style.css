@@ -1298,3 +1298,6 @@ input,textarea,select{ font-size:16px !important; }
 #yt-wrap iframe{width:100%;height:100%;border:0;display:block}
 
 #yt-wrap{ width:1px !important; height:1px !important; opacity:0; pointer-events:none; border:none; box-shadow:none; }
+
+.names{ background:none; -webkit-text-fill-color:initial; animation:none; }
+.names .name-lais,.names .name-jonathan{ color:var(--fuchsia-ink); }
