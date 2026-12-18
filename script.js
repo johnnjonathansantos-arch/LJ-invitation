@@ -772,6 +772,23 @@
     if(df) df.style.transform='translateY('+(y*0.09)+'px)';
   },{passive:true});
 
+  /* ---- Salvar e compartilhar (cartão final) ---- */
+  (function(){
+    var btn=document.getElementById('btn-gold-opcoes'); if(!btn) return;
+    btn.addEventListener('click',function(){
+      var opcoes=document.getElementById('gold-opcoes');
+      var pop=document.createElement('div'); pop.id='rota-pop';
+      pop.innerHTML='<div class="music-pop-card"><div class="music-pop-note">✨</div><h2>Salvar e compartilhar</h2><div id="gold-opcoes-slot"></div><button type="button" class="rota-fechar">Voltar</button></div>';
+      document.body.appendChild(pop);
+      var slot=pop.querySelector('#gold-opcoes-slot');
+      opcoes.hidden=false; slot.appendChild(opcoes);
+      function fechar(){ opcoes.hidden=true; btn.parentNode.appendChild(opcoes);
+        pop.classList.add('saiu'); setTimeout(function(){ pop.remove(); },350); }
+      pop.querySelector('.rota-fechar').addEventListener('click',fechar);
+      pop.addEventListener('click',function(e){ if(e.target===pop) fechar(); });
+    });
+  })();
+
   /* ---- Como chegar ---- */
   (function(){
     var btn=document.getElementById('btn-como-chegar'); if(!btn) return;

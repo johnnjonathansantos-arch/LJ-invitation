@@ -1335,3 +1335,8 @@ input,textarea,select{ font-size:16px !important; }
 .gold-rotas{margin-top:14px;padding-top:10px;border-top:1px solid rgba(201,162,39,.3);
  font-size:.82rem;text-align:center}
 .gold-rotas a{color:#8a6d1a;text-decoration:underline;margin:0 8px}
+
+#gold-opcoes .calendar-link{display:block;width:100%;margin:10px 0;padding:14px;border-radius:14px;
+ background:linear-gradient(170deg,#e91e7f,#c2185b);color:#fff;font-size:1.02rem;text-decoration:none;
+ border:none;cursor:pointer;box-shadow:0 12px 26px -12px rgba(194,24,91,.7)}
+#gold-opcoes .gold-actions{margin:0}
