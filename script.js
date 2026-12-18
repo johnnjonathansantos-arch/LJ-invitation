@@ -782,7 +782,7 @@
     wrap.innerHTML='<iframe id="yt-player" title="Experience — Ludovico Einaudi" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
     document.body.appendChild(wrap);
     var tocando=false;
-    btn.addEventListener('click',function(){
+    function alternar(){
       tocando=!tocando;
       var f=document.getElementById('yt-player');
       if(tocando){
@@ -792,7 +792,10 @@
       } else {
         f.src=''; wrap.hidden=true; btn.textContent='♪ Experience';
       }
-    });
+    }
+    btn.addEventListener('click',alternar);
+    var env=document.getElementById('envelope');
+    if(env) env.addEventListener('click',function(){ if(!tocando) alternar(); },{once:true});
   })();
 
 })();
