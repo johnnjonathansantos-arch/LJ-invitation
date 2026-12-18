@@ -782,6 +782,8 @@
     wrap.innerHTML='<iframe id="yt-player" title="Experience — Ludovico Einaudi" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
     document.body.appendChild(wrap);
     var tocando=false;
+    (function(){ var f=document.getElementById('yt-player');
+      f.src='https://www.youtube-nocookie.com/embed/1e9B31FLT-s?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1'; })();
     function alternar(){
       tocando=!tocando;
       var f=document.getElementById('yt-player');
