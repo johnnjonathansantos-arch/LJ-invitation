@@ -775,11 +775,11 @@
   /* ---- Música: Interestelar via YouTube ---- */
   (function(){
     var btn=document.createElement('button');
-    btn.id='music-btn'; btn.type='button'; btn.textContent='♪ Interestelar';
-    btn.setAttribute('aria-label','Tocar ou pausar Interestelar');
+    btn.id='music-btn'; btn.type='button'; btn.textContent='♪ Experience';
+    btn.setAttribute('aria-label','Tocar ou pausar Experience, de Ludovico Einaudi');
     document.body.appendChild(btn);
     var wrap=document.createElement('div'); wrap.id='yt-wrap'; wrap.hidden=true;
-    wrap.innerHTML='<iframe id="yt-player" title="Interestelar — tema principal" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+    wrap.innerHTML='<iframe id="yt-player" title="Experience — Ludovico Einaudi" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
     document.body.appendChild(wrap);
     var tocando=false;
     btn.addEventListener('click',function(){
@@ -787,10 +787,10 @@
       var f=document.getElementById('yt-player');
       if(tocando){
         wrap.hidden=false;
-        f.src='https://www.youtube-nocookie.com/embed/UDVtMYqUAyw?autoplay=1&playsinline=1&rel=0';
+        f.src='https://www.youtube-nocookie.com/embed/1e9B31FLT-s?autoplay=1&playsinline=1&rel=0';
         btn.textContent='❚❚ Pausar';
       } else {
-        f.src=''; wrap.hidden=true; btn.textContent='♪ Interestelar';
+        f.src=''; wrap.hidden=true; btn.textContent='♪ Experience';
       }
     });
   })();
