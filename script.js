@@ -777,22 +777,22 @@
     var ctx=null, timer=null, tocando=false, btn=document.createElement('button');
     btn.id='music-btn'; btn.type='button'; btn.textContent='♪ Música'; btn.setAttribute('aria-label','Tocar ou pausar música');
     document.body.appendChild(btn);
-    var notas=[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440];
+    var notas=[440,523.25,659.25,880,659.25,523.25,349.23,440,523.25,698.46,523.25,440,261.63,329.63,392,523.25,392,329.63,392,493.88,587.33,783.99,587.33,493.88];
     var i=0;
     function nota(){
       if(!ctx) return;
       var o=ctx.createOscillator(), g=ctx.createGain();
-      o.type='sine'; o.frequency.value=notas[i++%notas.length];
+      o.type='triangle'; o.frequency.value=notas[i++%notas.length];
       g.gain.setValueAtTime(0.0001,ctx.currentTime);
       g.gain.exponentialRampToValueAtTime(0.14,ctx.currentTime+0.08);
-      g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+1.4);
-      o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime+1.5);
+      g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+1.1);
+      o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime+1.2);
     }
     btn.addEventListener('click',function(){
       if(!ctx) ctx=new (window.AudioContext||window.webkitAudioContext)();
       tocando=!tocando;
       if(tocando){
-        ctx.resume().then(function(){ nota(); timer=setInterval(nota,1300); });
+        ctx.resume().then(function(){ nota(); timer=setInterval(nota,420); });
         btn.textContent='❚❚ Pausar';
       } else { clearInterval(timer); btn.textContent='♪ Música'; }
     });
